@@ -239,7 +239,22 @@ def main():
     every = lastmod(os.path.join(REPO, "guide"), os.path.join(REPO, "docs"))
     pages += [("docs/index.html", every), ("docs/ai-notes.html", every)]
     write_crawl_files(pages)
+    write_connect_test()
     print("site built in", OUT)
+
+
+# The connectivity probe's page (wine-sg 8750): Stained Glass machines ask
+# http://freesoft.page/connecttest.txt whether a network reaches the internet, as
+# Windows asks www.msftconnecttest.com (David 2026-11-28: our own host, never
+# Microsoft's). The answer must be exactly this text; anything else -- a captive
+# portal's redirect or sign-in page -- is "not the internet yet". Caddy serves this
+# one file over plain HTTP too (sg-image server/Caddyfile), and logs nothing.
+CONNECT_TEST = "Stained Glass Connect Test"
+
+
+def write_connect_test():
+    with open(os.path.join(OUT, "connecttest.txt"), "w") as f:
+        f.write(CONNECT_TEST)
 
 
 def write_crawl_files(pages):
