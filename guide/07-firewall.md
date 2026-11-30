@@ -36,6 +36,28 @@ under **Network profile** (this needs an administrator, as on Windows).
 On a PC that is part of a domain, the domain's own network is a **Domain**
 network, treated like a Private one.
 
+### Finding other PCs, and being found
+
+On a Private (or Domain) network, File Explorer's **Network** lists the
+computers around you: Windows 10 and 11 PCs (which answer WS-Discovery),
+other Stained Glass PCs, Macs and network storage. When your PC asks who is
+there, the answers come back from each computer to the port the question
+went out from; the firewall lets those answers in for three seconds after
+each question, as Windows Defender Firewall does -- nothing else. Your PC
+also announces itself the same way, so it shows up in the Network folder of
+the Windows PCs around it. On a Public network it neither asks nor
+announces, and nothing comes in.
+
+### Sharing folders
+
+Sharing a folder (its **Properties > Sharing > Advanced Sharing**) turns on
+File Sharing, which serves your shared folders to other PCs on Private and
+Domain networks only; when you stop sharing the last folder it turns off
+again. Nobody signs in as a guest. Another PC signs in as one of this PC's
+accounts, and only for the people who turned on **Settings > Accounts >
+Sign-in options > Network access** (it asks for your password, and follows
+your password when you change it).
+
 ## When an app asks
 
 When a program starts waiting for connections from other computers -- a
