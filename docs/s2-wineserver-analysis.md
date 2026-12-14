@@ -276,7 +276,7 @@ Per-user hives are real and persist, one file per user beside `system.reg`:
 ```
 
 Changes 1 and 2 are done, as
-`wine-sg/patches/sg/0001-shared-system-prefix.patch`. Two users now run Windows
+`wine-sg/patches/sg/server/0001-shared-system-prefix.patch`. Two users now run Windows
 processes against one system prefix, served by **a single wineserver**:
 
 ```
